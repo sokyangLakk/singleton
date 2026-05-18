@@ -4,9 +4,9 @@ import Database from "./Database";
 const app = express();
 app.use(express.json());
 
-/* =======================================================
-   GET /api/users (and /api/uers as requested)
-   ======================================================= */
+
+   //GET /api/users (and /api/uers as requested)
+
 app.get(["/api/users", "/api/uers"], (req: Request, res: Response) => {
   const db = Database.getInstance();
 
@@ -16,9 +16,8 @@ app.get(["/api/users", "/api/uers"], (req: Request, res: Response) => {
   });
 });
 
-/* =======================================================
-   POST /api/users
-   ======================================================= */
+   //POST /api/users
+
 app.post("/api/users", (req: Request, res: Response) => {
   const db = Database.getInstance();
   const { name } = req.body;
@@ -33,5 +32,11 @@ app.post("/api/users", (req: Request, res: Response) => {
   );
 });
 
+
+const PORT = 3000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});
 
 export default app;
